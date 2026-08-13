@@ -21,16 +21,40 @@ A collection of Claude Code skills for working with Informatica Intelligent Data
 ### Install
 
 **Option A — Clone**
+
+Clone into your home directory so Claude Code picks up the skills for any project:
+
 ```bash
-git clone https://github.com/<your-username>/ScottsClaudeSkill.git
-cd ScottsClaudeSkill
-claude .
+# Mac/Linux
+cd ~
+git clone https://github.com/haystraw/Informatica_ScottsClaudeTools.git
+
+# Windows (PowerShell or Command Prompt)
+cd %USERPROFILE%
+git clone https://github.com/haystraw/Informatica_ScottsClaudeTools.git
+```
+
+Then open the folder in Claude Code:
+```bash
+claude ~/Informatica_ScottsClaudeTools        # Mac/Linux
+claude %USERPROFILE%\Informatica_ScottsClaudeTools   # Windows
 ```
 
 **Option B — Download ZIP**
-1. Download the latest release from the [Releases](../../releases) page
-2. Extract the ZIP
-3. Open the folder in Claude Code: `claude <path-to-folder>`
+1. Download the latest release from the [Releases](https://github.com/haystraw/Informatica_ScottsClaudeTools/releases) page
+2. Extract the ZIP into your home directory (`~` on Mac/Linux, `C:\Users\<your-username>` on Windows)
+3. Open the extracted folder in Claude Code:
+
+```bash
+# Mac/Linux
+cd ~/Informatica_ScottsClaudeTools
+claude .
+
+# Windows (PowerShell or Command Prompt)
+cd %USERPROFILE%\Informatica_ScottsClaudeTools
+claude .
+```
+
 
 ---
 
@@ -61,7 +85,7 @@ The skill will:
 
 After setup, **restart Claude Code** and run `/mcp` to confirm the servers are connected.
 
-Tokens expire after 24 hours. When a server stops responding, just run `/idmc-mcp-setup` again.
+Tokens expire based on the timeout you set when creating the OAuth client in Informatica AI Agent Engineering (configured in minutes, max 1440 = 24 hours). We recommend setting it to the maximum. When a token expires and the server stops responding, just run `/idmc-mcp-setup` again.
 
 ---
 
