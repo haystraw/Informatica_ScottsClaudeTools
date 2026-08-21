@@ -4,3 +4,6 @@
 # MCP config contains live bearer tokens — do not commit
 .mcp.json
 CLAUDE.md
+
+# Build output
+dist/
