@@ -1,0 +1,14 @@
+{
+  "name": "scotts-claude-tools",
+  "description": "Claude tools and utilities for working with Informatica",
+  "owner": {
+    "name": "Scott Hayes"
+  },
+  "plugins": [
+    {
+      "name": "infa-claude",
+      "source": "./plugins/infa-claude",
+      "description": "Claude tools for Informatica"
+    }
+  ]
+}

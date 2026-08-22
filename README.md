@@ -1,73 +1,128 @@
 # ScottsClaudeTools
 
-A collection of Claude Code skills for working with Informatica Intelligent Data Management Cloud (IDMC).
+A Claude Code plugin with skills for working with Informatica Intelligent Data Management Cloud (IDMC).
 
 ## What's included
 
 | Skill | Description |
 |-------|-------------|
-| `/idmc-mcp-setup` | Configures Informatica MCP servers for your Claude Code session, giving Claude live access to your IDMC org |
+| `/infa-claude:setup-mcp` | Configures Informatica MCP servers for your Claude Code session, giving Claude live access to your IDMC org |
 
 ---
 
-## Setup
+### Windows — Claude Code + Git
 
-### Prerequisites
+**Prerequisites:** Claude Code and Git
 
-- [Claude Code](https://claude.ai/code) installed
-- An Informatica IDMC account with AI Agent Engineering access
-- Python 3.x **or** PowerShell 5.1+ (for token fetching — PowerShell is built into Windows 10/11)
+Open PowerShell or Command Prompt:
 
-### Install
-
-**Option A — Clone**
-
-Clone into your home directory so Claude Code picks up the skills for any project:
-
-```bash
-# Mac/Linux
-cd ~
-git clone https://github.com/haystraw/Informatica_ScottsClaudeTools.git
-
-# Windows (PowerShell or Command Prompt)
-cd %USERPROFILE%
-git clone https://github.com/haystraw/Informatica_ScottsClaudeTools.git
+```powershell
+claude plugin marketplace add haystraw/Informatica_ScottsClaudeTools
+claude plugin install infa-claude@scotts-claude-tools
 ```
 
-Then open the folder in Claude Code:
-```bash
-claude ~/Informatica_ScottsClaudeTools        # Mac/Linux
-claude %USERPROFILE%\Informatica_ScottsClaudeTools   # Windows
+Start Claude Code:
+
+```powershell
+claude
 ```
 
-**Option B — Download ZIP**
-1. Download the latest release from the [Releases](https://github.com/haystraw/Informatica_ScottsClaudeTools/releases) page
-2. Extract the ZIP into your home directory (`~` on Mac/Linux, `C:\Users\<your-username>` on Windows)
-3. Open the extracted folder in Claude Code:
+Run:
 
-```bash
-# Mac/Linux
-cd ~/Informatica_ScottsClaudeTools
-claude .
-
-# Windows (PowerShell or Command Prompt)
-cd %USERPROFILE%\Informatica_ScottsClaudeTools
-claude .
+```text
+/infa-claude:setup-mcp
 ```
 
+---
+
+### Mac — Claude Code + Git
+
+**Prerequisites:** Claude Code and Git
+
+Open Terminal:
+
+```bash
+claude plugin marketplace add haystraw/Informatica_ScottsClaudeTools
+claude plugin install infa-claude@scotts-claude-tools
+```
+
+Start Claude Code:
+
+```bash
+claude
+```
+
+Run:
+
+```text
+/infa-claude:setup-mcp
+```
+
+---
+
+### Windows — Claude Code Only
+
+**Prerequisite:** Claude Code
+
+1. Download the latest ZIP from the [Releases page](https://github.com/haystraw/Informatica_ScottsClaudeTools/releases).
+2. Extract the ZIP.
+3. Open PowerShell or Command Prompt **in the extracted folder**.
+
+Run:
+
+```powershell
+claude plugin marketplace add .
+claude plugin install infa-claude@scotts-claude-tools
+```
+
+Start Claude Code:
+
+```powershell
+claude
+```
+
+Run:
+
+```text
+/infa-claude:setup-mcp
+```
+
+---
+
+### Mac — Claude Code Only
+
+**Prerequisite:** Claude Code
+
+1. Download the latest ZIP from the [Releases page](https://github.com/haystraw/Informatica_ScottsClaudeTools/releases).
+2. Extract the ZIP.
+3. Open Terminal and change to the **extracted folder**.
+
+Run:
+
+```bash
+claude plugin marketplace add .
+claude plugin install infa-claude@scotts-claude-tools
+```
+
+Start Claude Code:
+
+```bash
+claude
+```
+
+Run:
+
+```text
+/infa-claude:setup-mcp
+```
 
 ---
 
 ## Usage
 
-### `/idmc-mcp-setup`
+### `/infa-claude:setup-mcp`
 
 Configures one or more Informatica MCP servers for the current project.
-
-Run it in Claude Code:
-```
-/idmc-mcp-setup
-```
 
 You'll be prompted for:
 1. OAuth Client ID
@@ -85,7 +140,7 @@ The skill will:
 
 After setup, **restart Claude Code** and run `/mcp` to confirm the servers are connected.
 
-Tokens expire based on the timeout you set when creating the OAuth client in Informatica AI Agent Engineering (configured in minutes, max 1440 = 24 hours). We recommend setting it to the maximum. When a token expires and the server stops responding, just run `/idmc-mcp-setup` again.
+Tokens expire based on the timeout you set when creating the OAuth client in Informatica AI Agent Engineering (configured in minutes, max 1440 = 24 hours). We recommend setting it to the maximum. When a token expires and the server stops responding, just run `/infa-claude:setup-mcp` again.
 
 ---
 
@@ -104,6 +159,6 @@ Tokens expire based on the timeout you set when creating the OAuth client in Inf
 | `401 Unauthorized` on token fetch | Check Client ID and Secret in your Informatica AI Agent Engineering page |
 | MCP not showing in `/mcp` | Restart Claude Code after running setup |
 | MCP shows connected but no tools | Check org permissions with your Informatica admin |
-| Token expired | Run `/idmc-mcp-setup` again |
+| Token expired | Run `/infa-claude:setup-mcp` again |
 | `requests` module not found | Run `pip install requests` |
 | PowerShell fallback fails | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` in PowerShell |

@@ -1,0 +1,8 @@
+{
+  "name": "infa-claude",
+  "version": "1.0.0",
+  "description": "Claude Code tools for Informatica",
+  "author": {
+    "name": "Scott Hayes"
+  }
+}
